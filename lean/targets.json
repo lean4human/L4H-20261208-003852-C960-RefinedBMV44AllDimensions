@@ -24,6 +24,30 @@
           "value": "在 Hägele 论文三维定理未覆盖的首个等次数情形，将定量迹下界由二维推广至任意有限复维数，并将 Golden–Thompson 型比较推广到七十个非交换有序字的均值。"
         }
       },
+      "review": {
+        "boundary_cases": "The Lean d=0 instance has empty trace, so both sides are zero. At positive sizes the words always have length eight. Commuting pairs give equality, and the product theorem also covers singular positive semidefinite inputs.",
+        "correspondence": {
+          "conclusion": "The target places the real trace of exp(4H+4K) on the left of ≤ and the average real trace of the seventy products in exp H and exp K on the right, the same direction as the frozen ≥ display.",
+          "correspondence": "Real linearity of the trace and of taking real parts gives the real part of the word average. Word reversal permutes the words and conjugates their traces. The sum 4H+4K and its exponential are Hermitian, so the exponential trace is real.",
+          "definitions": "The recursive list partitions words by first letter, with a unique empty word and a unique word when one count vanishes. This enumerates all seventy ordered products once. The matrix trace is the unnormalized diagonal sum, and only the word count divides the sum.",
+          "hypotheses": "Both language versions specify same-size complex square matrices H and K with H and K Hermitian, and universally quantify over positive sizes. Fin d indexes all rows and columns, and the two IsHermitian premises impose exactly those matrix hypotheses.",
+          "reviewer": "site-review-H_SltXTDcrdX2Tn64cYBR_relUO79j7voMcY6B3Q6-Y",
+          "scope": "The general finite-dimensional target is the specialization of §1 equation (1). Theorem 1(b) covers d≤2 and §7(iii) explicitly flags d=3 at (4,4). The fixed later proof covers every finite dimension and uses the stronger product estimate with Lemma 2's direction.",
+          "source_statement": "Hägele arXiv:2611.00129v1, §1 p. 2, states the lower half of equation (1) for Hermitian alpha and beta of any size d. Setting n=m=4 gives L(4,4)."
+        },
+        "dependencies": "The target uses Mathlib matrices, real scalar actions and the normed-algebra exponential. Hägele's Lemma 2 compares the exponential trace with the trace of (exp H exp K)^4. The fixed upstream exponential theorem proves this passage by dyadic monotonicity and the Lie–Trotter limit.",
+        "domains": "Lean uses Fin d by Fin d complex matrices, d a natural number. The paper and both language statements quantify over Hermitian matrices of any positive finite size. Exponentials of Hermitian matrices are positive definite.",
+        "evidence": {
+          "audit_sha256": "c49b70f19fd830e77304c648fa32e8593f13f70f14d1175bfe670f0414322414",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eb02b6609ce3ef23a1a45c160a71927499d11f9361c1850fc56301d44c0596ff"
+        },
+        "nonvacuity": "For every positive d, zero matrices provide admissible H and K and give equality. Noncommuting Hermitian pairs occur already in dimension two.",
+        "preparer": "site-publication-17c003e2eb8b1b49a53b00b39a77f4b28116ad66",
+        "reviewer": "site-review-H_SltXTDcrdX2Tn64cYBR_relUO79j7voMcY6B3Q6-Y",
+        "source_sha256": "3863166f0cbd8193b9e8099145f92e195a364e1971ec5f44c954d30d8dd36176",
+        "target_digest": "78e44341799f1ad44f6dd611af6743b5d5edeefc3aa29bcc827133898fac2a52"
+      },
       "source": {
         "authors": [
           "Daniel Hägele"
@@ -34,7 +58,7 @@
         "revision": "17c003e2eb8b1b49a53b00b39a77f4b28116ad66",
         "sha256": "3863166f0cbd8193b9e8099145f92e195a364e1971ec5f44c954d30d8dd36176"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "78e44341799f1ad44f6dd611af6743b5d5edeefc3aa29bcc827133898fac2a52"
     }
   }

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be any positive integer and let $H,K\\in M_d(\\mathbb C)$ be Hermitian.",
+      "id": "domain",
+      "lean_fragment": "∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal W_{4,4}$ consist of the $\\binom84=70$ ordered words of length eight containing exactly four occurrences of each of two letters.",
+      "id": "word-average",
+      "lean_fragment": "((hageleWords 4 4).map fun w => (Matrix.trace (hageleEval A B w)).re).sum / 70",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $w\\in\\mathcal W_{4,4}$, write $w(e^H,e^K)$ for its ordered matrix product.",
+      "id": "evaluation",
+      "lean_fragment": "| true :: w => A * hageleEval A B w\n  | false :: w => B * hageleEval A B w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac1{70}\\sum_{w\\in\\mathcal W_{4,4}}\\operatorname{Re}\\operatorname{Tr}w(e^H,e^K)\\ \\ge\\ \\operatorname{Re}\\operatorname{Tr}\\exp(4H+4K)",
+      "id": "lower-bound",
+      "lean_fragment": "(Matrix.trace (exp ((4 : ℝ) • H + (4 : ℝ) • K))).re ≤\n        hageleMeanTrace (exp H) (exp K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word average is real because word reversal pairs conjugate traces of Hermitian factors.",
+      "id": "real-traces",
+      "lean_fragment": "(Matrix.trace (hageleEval A B w)).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-17c003e2eb8b1b49a53b00b39a77f4b28116ad66",
+  "reading": {
+    "en": {
+      "contribution": "This target fixes the lower comparison at four copies of each factor in every finite complex dimension. The later proof gives the stronger product bound and obtains this statement by trace-power monotonicity and the Lie–Trotter limit.",
+      "credit": "Daniel Hägele stated the general lower comparison and identified the three-dimensional (4,4) case in §7(iii). The arbitrary-dimensional proof is by lexa-ms in the pinned trureturing source, with both comparisons separately stated.",
+      "motivation": "Hägele's refinement asks for a quantitative Golden–Thompson type lower bound for averages of noncommuting matrix words.",
+      "statement": "Let $d$ be any positive integer and let $H,K\\in M_d(\\mathbb C)$ be Hermitian. Let $\\mathcal W_{4,4}$ consist of the $\\binom84=70$ ordered words of length eight containing exactly four occurrences of each of two letters. For $w\\in\\mathcal W_{4,4}$, write $w(e^H,e^K)$ for its ordered matrix product. Prove that\n\n$$\\frac1{70}\\sum_{w\\in\\mathcal W_{4,4}}\\operatorname{Re}\\operatorname{Tr}w(e^H,e^K)\\ \\ge\\ \\operatorname{Re}\\operatorname{Tr}\\exp(4H+4K).$$\n\nHere $\\operatorname{Tr}$ is the ordinary unnormalized matrix trace. The word average is real because word reversal pairs conjugate traces of Hermitian factors. The exponential on the right is Hermitian, so its trace is real as well. This is $L_{4,4}$, the lower inequality of equation (1) in arbitrary finite dimension.",
+      "title": "The refined Bessis–Moussa–Villani conjecture: lower bound at (4,4) in all finite dimensions"
+    },
+    "zh": {
+      "contribution": "本题固定每种因子各四次时任意有限复维数的下界。后续解答从更强的乘积迹估计出发，经迹幂单调性和 Lie–Trotter 极限得到指数迹下界。",
+      "credit": "Daniel Hägele 在原文第一节提出一般下界，在第七节第三项点名三维的 (4,4) 情形。固定 trureturing 源码中 lexa-ms 的后续证明覆盖任意有限维。",
+      "motivation": "Hägele 的精细猜想把 Golden–Thompson 型的定量迹比较推广至非交换矩阵字的平均值。",
+      "statement": "设 $d$ 为任意正整数，$H,K\\in M_d(\\mathbb C)$ 为厄米矩阵。令 $\\mathcal W_{4,4}$ 是长度为八、两种字母各恰好出现四次的全部 $\\binom84=70$ 个有序字。对 $w\\in\\mathcal W_{4,4}$，记 $w(e^H,e^K)$ 为依照该字顺序计算的矩阵乘积。证明\n\n$$\\frac1{70}\\sum_{w\\in\\mathcal W_{4,4}}\\operatorname{Re}\\operatorname{Tr}w(e^H,e^K)\\ \\ge\\ \\operatorname{Re}\\operatorname{Tr}\\exp(4H+4K).$$\n\n其中 $\\operatorname{Tr}$ 是通常的非归一化矩阵迹。因为两个矩阵因子均为厄米矩阵，反转字的顺序会使迹取复共轭，故全部字的平均迹是实数。右侧的矩阵指数也是厄米矩阵，其迹是实数。这是式 (1) 左侧下界在任意有限维的 $(4,4)$ 特例 $L_{4,4}$。",
+      "title": "精细 Bessis–Moussa–Villani 猜想：任意有限维的 (4,4) 下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-003852-C960-RefinedBMV44AllDimensions",
+  "review_scope": {
+    "boundary_cases": "The Lean d=0 instance has empty trace, so both sides are zero. At positive sizes the words always have length eight. Commuting pairs give equality, and the product theorem also covers singular positive semidefinite inputs.",
+    "correspondence": {
+      "conclusion": "The target places the real trace of exp(4H+4K) on the left of ≤ and the average real trace of the seventy products in exp H and exp K on the right, the same direction as the frozen ≥ display.",
+      "correspondence": "Real linearity of the trace and of taking real parts gives the real part of the word average. Word reversal permutes the words and conjugates their traces. The sum 4H+4K and its exponential are Hermitian, so the exponential trace is real.",
+      "definitions": "The recursive list partitions words by first letter, with a unique empty word and a unique word when one count vanishes. This enumerates all seventy ordered products once. The matrix trace is the unnormalized diagonal sum, and only the word count divides the sum.",
+      "hypotheses": "Both language versions specify same-size complex square matrices H and K with H and K Hermitian, and universally quantify over positive sizes. Fin d indexes all rows and columns, and the two IsHermitian premises impose exactly those matrix hypotheses.",
+      "reviewer": "site-review-H_SltXTDcrdX2Tn64cYBR_relUO79j7voMcY6B3Q6-Y",
+      "scope": "The general finite-dimensional target is the specialization of §1 equation (1). Theorem 1(b) covers d≤2 and §7(iii) explicitly flags d=3 at (4,4). The fixed later proof covers every finite dimension and uses the stronger product estimate with Lemma 2's direction.",
+      "source_statement": "Hägele arXiv:2611.00129v1, §1 p. 2, states the lower half of equation (1) for Hermitian alpha and beta of any size d. Setting n=m=4 gives L(4,4)."
+    },
+    "dependencies": "The target uses Mathlib matrices, real scalar actions and the normed-algebra exponential. Hägele's Lemma 2 compares the exponential trace with the trace of (exp H exp K)^4. The fixed upstream exponential theorem proves this passage by dyadic monotonicity and the Lie–Trotter limit.",
+    "domains": "Lean uses Fin d by Fin d complex matrices, d a natural number. The paper and both language statements quantify over Hermitian matrices of any positive finite size. Exponentials of Hermitian matrices are positive definite.",
+    "nonvacuity": "For every positive d, zero matrices provide admissible H and K and give equality. Noncommuting Hermitian pairs occur already in dimension two.",
+    "preparer": "site-publication-17c003e2eb8b1b49a53b00b39a77f4b28116ad66",
+    "reviewer": "site-review-H_SltXTDcrdX2Tn64cYBR_relUO79j7voMcY6B3Q6-Y",
+    "source_sha256": "3863166f0cbd8193b9e8099145f92e195a364e1971ec5f44c954d30d8dd36176",
+    "target_digest": "78e44341799f1ad44f6dd611af6743b5d5edeefc3aa29bcc827133898fac2a52"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Hägele"
+    ],
+    "locator": "arXiv:2611.00129v1, §1, equation (1), lower inequality (Lₙ,ₘ) with n=m=4; Theorem 1 and §7(iii), p. 8; Lemma 2 for the stronger product comparison. Open Quantum Problems, Problem 40, inequality (1).",
+    "path": "README.md",
+    "prior_credit": "Hägele’s Theorem 1(b) proves the lower bound in dimensions at most two. In dimension three Theorem 1(c) covers total word length at most seven, and §7(iii) explicitly leaves (4,4) outside that range. The author’s Lemma 2 gives the passage from the stronger positive-semidefinite product comparison E(4,4) to the exponential lower bound. The later repository proof by lexa-ms (commit be5ec9ec186b3a5a71b5ed10f825906c44fd2069, 24 November 2026), frozen at 5946c2135a8058501e3e5253290a7f766ae1443c, establishes both comparisons in every finite dimension in RefinedBMV.product_bound44 and RefinedBMV.exponential_bound44. The latter declaration directly proves the stated target after division by 70.",
+    "revision": "17c003e2eb8b1b49a53b00b39a77f4b28116ad66",
+    "sha256": "3863166f0cbd8193b9e8099145f92e195a364e1971ec5f44c954d30d8dd36176"
+  },
+  "source_digest": "3863166f0cbd8193b9e8099145f92e195a364e1971ec5f44c954d30d8dd36176",
+  "sources": {
+    "README.md": {
+      "sha256": "3863166f0cbd8193b9e8099145f92e195a364e1971ec5f44c954d30d8dd36176"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix NormedSpace\n\n/-- All ordered words in two letters, with the given counts (true = first letter). -/\ndef hageleWords : ℕ → ℕ → List (List Bool)\n  | 0, 0 => [[]]\n  | 0, b + 1 => (hageleWords 0 b).map (false :: ·)\n  | a + 1, 0 => (hageleWords a 0).map (true :: ·)\n  | a + 1, b + 1 =>\n    (hageleWords a (b + 1)).map (true :: ·) ++\n      (hageleWords (a + 1) b).map (false :: ·)\n\n/-- Multiplication of the matrices in the listed order. -/\nnoncomputable def hageleEval {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) :\n    List Bool → Matrix (Fin d) (Fin d) ℂ\n  | [] => 1\n  | true :: w => A * hageleEval A B w\n  | false :: w => B * hageleEval A B w\n\n/-- The real part of the mean trace over the seventy words with counts (4,4). -/\nnoncomputable def hageleMeanTrace {d : ℕ} (A B : Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ((hageleWords 4 4).map fun w => (Matrix.trace (hageleEval A B w)).re).sum / 70\n\n/-- Hägele's lower refined BMV inequality at (4,4), for arbitrary finite size. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (H K : Matrix (Fin d) (Fin d) ℂ),\n    H.IsHermitian → K.IsHermitian →\n      (Matrix.trace (exp ((4 : ℝ) • H + (4 : ℝ) • K))).re ≤\n        hageleMeanTrace (exp H) (exp K)\n",
+    "state": "preparing",
+    "target_digest": "78e44341799f1ad44f6dd611af6743b5d5edeefc3aa29bcc827133898fac2a52"
+  },
+  "target_id": "proposition"
+}

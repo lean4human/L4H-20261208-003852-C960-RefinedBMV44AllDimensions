@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both sums of diagonal entries vanish for d=0, which accounts for the only size added by the Lean quantifier.",
+      "clause": "domain",
+      "conclusion": "The asserted lower bound is uniform in H and K and holds for the exponentials of both Hermitian inputs.",
+      "definitions": "Fin d indexes the d rows and the d columns and Matrix (Fin d) (Fin d) ℂ represents a complex square matrix of that size.",
+      "dependencies": "Mathlib supplies the matrix and Hermitian definitions and the real scalar action used for 4H+4K.",
+      "hypotheses": "H.IsHermitian and K.IsHermitian are exactly the equalities of each matrix with its conjugate transpose. There is no commutativity assumption.",
+      "nonvacuity": "Every positive dimension admits Hermitian pairs, including arbitrary real diagonal matrices.",
+      "quantifiers": "For every positive finite size and for every pair of matrices of that size, the displayed implication applies. Lean also includes the trivial empty size.",
+      "scope_and_credit": "The general size comes from §1 p. 2, equation (1) of Daniel Hägele. §7(iii) singles out dimension three at this bidegree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty suffix evaluates to the identity. A zero remaining count forces all remaining letters of the other kind.",
+      "clause": "word-average",
+      "conclusion": "The mean equals the real part of the ordinary trace of S(8,4) divided by the binomial coefficient in §1.",
+      "definitions": "Recursing on the first letter gives disjoint lists after prefixing true or false. Induction gives the required contents and multiplicities, and division by 70 is the binomial normalization.",
+      "dependencies": "The mean uses List.map, List.sum and the unnormalized Mathlib Matrix.trace.",
+      "hypotheses": "The combinatorial enumeration and evaluation allow any common-size matrices. The target supplies exp H and exp K.",
+      "nonvacuity": "The enumeration contains the alternating word, the two block words, and every other arrangement with four letters of each kind.",
+      "quantifiers": "Every ordered word with four copies of each letter is counted once for each fixed pair of inputs.",
+      "scope_and_credit": "The normalized trace of the full sum of ordered products is Hägele's A(4,4), defined in §1 p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity at the empty word terminates the recursion. The fixed count (4,4) contributes only length-eight words to the mean.",
+      "clause": "evaluation",
+      "conclusion": "The summand trace is taken after the ordered product has been formed from the specified exponentials.",
+      "definitions": "A true entry contributes A on the left of the tail's product and a false entry contributes B. Associativity identifies this with the written ordered matrix multiplication.",
+      "dependencies": "Mathlib provides the identity and associative matrix multiplication and the exponential on complex square matrices.",
+      "hypotheses": "The common dimension ensures every product is defined. The proposition substitutes A=exp H and B=exp K.",
+      "nonvacuity": "Hermitian exponentials may fail to commute, so the ordered products retain the distinctions among the words.",
+      "quantifiers": "For each word in the sum and each pair of matrix inputs, the recursive evaluation follows the given order.",
+      "scope_and_credit": "Hägele defines S(8,4) as the sum over all words with four occurrences of each factor in §1 p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension zero both traces vanish. In the commuting case all word traces equal the trace of the exponential of the sum.",
+      "clause": "lower-bound",
+      "conclusion": "The exponential trace is a lower bound for the word average, as in L(4,4). Lemma 2 puts the product comparator between these two traces.",
+      "definitions": "Real scalar multiplication forms 4H+4K and exp is the matrix exponential. The right side is the seventy-word mean.",
+      "dependencies": "The fixed RefinedBMV.exponential_bound44 has exactly the required inequality after dividing by the positive constant 70.",
+      "hypotheses": "The matrix inputs H and K are Hermitian, and no extra conditions on their spectra or ranks are imposed.",
+      "nonvacuity": "The comparison applies to both commuting and genuinely noncommuting Hermitian pairs of all relevant sizes.",
+      "quantifiers": "The comparison holds for each size and each Hermitian pair introduced by the surrounding universal quantifiers.",
+      "scope_and_credit": "Hägele proposes the general lower bound in §1 and proves the (4,4) case through dimension two in Theorem 1(b). lexa-ms supplies the subsequent general proof in trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word equal to its reversal already has real trace. The empty matrix case contributes zero trace.",
+      "clause": "real-traces",
+      "conclusion": "Adjoint reverses the order of factors and conjugates the trace, giving a real word average. The exponential trace is itself real.",
+      "definitions": "Re takes the real part of the ordinary complex trace. Taking each real part before summing equals taking the real part of the sum.",
+      "dependencies": "The argument uses adjoint of a product, trace of an adjoint, real linearity of Re and preservation of Hermiticity by exp.",
+      "hypotheses": "The exponential of each Hermitian input is Hermitian, and so is the exponential of their real-linear combination.",
+      "nonvacuity": "The reversal argument treats arbitrary complex entries and permits individual traces of non-palindromic words to be nonreal.",
+      "quantifiers": "Word reversal applies to every member of the enumerated list and maps the whole finite family bijectively to itself.",
+      "scope_and_credit": "The real-parts encoding expresses the real trace comparison in Hägele's equation (1) and agrees with the fixed upstream Lean declarations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eb02b6609ce3ef23a1a45c160a71927499d11f9361c1850fc56301d44c0596ff",
+  "repository": "lean4human/L4H-20261208-003852-C960-RefinedBMV44AllDimensions",
+  "reviewer_operation": "site-review-H_SltXTDcrdX2Tn64cYBR_relUO79j7voMcY6B3Q6-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hägele arXiv:2611.00129v1 §1 p. 2 supplies the all-size L(4,4) specialization. I compared the immutable English manuscript, the production Chinese reading, and the frozen Lean bytes for size, field, Hermitian assumptions, word enumeration and denominator, order of products, ordinary trace, exponential and inequality direction. The extra zero size has equality. Theorem 1 covers this bidegree for d≤2, while §7(iii) p. 8 expressly names the d=3 instance outside the proved range. Lemma 2 establishes exp(4H+4K) trace ≤ trace of (exp H exp K)^4, and the stronger product inequality gives the second comparison for every pair of Hermitian exponentials. The comparison can be strict and the cited derivation runs from E(4,4) to L(4,4). The later fixed proof establishes both statements in all finite dimensions.",
+  "source_digest": "3863166f0cbd8193b9e8099145f92e195a364e1971ec5f44c954d30d8dd36176",
+  "target_id": "proposition"
+}
