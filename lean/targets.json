@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-003852-C960-RefinedBMV44AllDimensions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be any positive integer and let $H,K\\in M_d(\\mathbb C)$ be Hermitian. Let $\\mathcal W_{4,4}$ consist of the $\\binom84=70$ ordered words of length eight containing exactly four occurrences of each of two letters. For $w\\in\\mathcal W_{4,4}$, write $w(e^H,e^K)$ for its ordered matrix product. Prove that\n\n$$\\frac1{70}\\sum_{w\\in\\mathcal W_{4,4}}\\operatorname{Re}\\operatorname{Tr}w(e^H,e^K)\\ \\ge\\ \\operatorname{Re}\\operatorname{Tr}\\exp(4H+4K).$$\n\nHere $\\operatorname{Tr}$ is the ordinary unnormalized matrix trace. The word average is real because word reversal pairs conjugate traces of Hermitian factors. The exponential on the right is Hermitian, so its trace is real as well. This is $L_{4,4}$, the lower inequality of equation (1) in arbitrary finite dimension.",
+          "title": "The refined Bessis–Moussa–Villani conjecture: lower bound at (4,4) in all finite dimensions",
+          "value": "Extends the quantitative trace lower comparison from dimension two to arbitrary finite complex dimension at the first equal bidegree outside the three-dimensional theorem in Hägele’s paper. The comparison extends the Golden–Thompson principle to the average of seventy noncommuting words."
+        },
+        "zh": {
+          "statement": "设 $d$ 为任意正整数，$H,K\\in M_d(\\mathbb C)$ 为厄米矩阵。令 $\\mathcal W_{4,4}$ 是长度为八、两种字母各恰好出现四次的全部 $\\binom84=70$ 个有序字。对 $w\\in\\mathcal W_{4,4}$，记 $w(e^H,e^K)$ 为依照该字顺序计算的矩阵乘积。证明\n\n$$\\frac1{70}\\sum_{w\\in\\mathcal W_{4,4}}\\operatorname{Re}\\operatorname{Tr}w(e^H,e^K)\\ \\ge\\ \\operatorname{Re}\\operatorname{Tr}\\exp(4H+4K).$$\n\n其中 $\\operatorname{Tr}$ 是通常的非归一化矩阵迹。因为两个矩阵因子均为厄米矩阵，反转字的顺序会使迹取复共轭，故全部字的平均迹是实数。右侧的矩阵指数也是厄米矩阵，其迹是实数。这是式 (1) 左侧下界在任意有限维的 $(4,4)$ 特例 $L_{4,4}$。",
+          "title": "精细 Bessis–Moussa–Villani 猜想：任意有限维的 (4,4) 下界",
+          "value": "在 Hägele 论文三维定理未覆盖的首个等次数情形，将定量迹下界由二维推广至任意有限复维数，并将 Golden–Thompson 型比较推广到七十个非交换有序字的均值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Hägele"
+        ],
+        "locator": "arXiv:2611.00129v1, §1, equation (1), lower inequality (Lₙ,ₘ) with n=m=4; Theorem 1 and §7(iii), p. 8; Lemma 2 for the stronger product comparison. Open Quantum Problems, Problem 40, inequality (1).",
+        "path": "README.md",
+        "prior_credit": "Hägele’s Theorem 1(b) proves the lower bound in dimensions at most two. In dimension three Theorem 1(c) covers total word length at most seven, and §7(iii) explicitly leaves (4,4) outside that range. The author’s Lemma 2 gives the passage from the stronger positive-semidefinite product comparison E(4,4) to the exponential lower bound. The later repository proof by lexa-ms (commit be5ec9ec186b3a5a71b5ed10f825906c44fd2069, 24 November 2026), frozen at 5946c2135a8058501e3e5253290a7f766ae1443c, establishes both comparisons in every finite dimension in RefinedBMV.product_bound44 and RefinedBMV.exponential_bound44. The latter declaration directly proves the stated target after division by 70.",
+        "revision": "17c003e2eb8b1b49a53b00b39a77f4b28116ad66",
+        "sha256": "3863166f0cbd8193b9e8099145f92e195a364e1971ec5f44c954d30d8dd36176"
+      },
+      "state": "preparing",
+      "target_digest": "78e44341799f1ad44f6dd611af6743b5d5edeefc3aa29bcc827133898fac2a52"
+    }
+  }
 }
